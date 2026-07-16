@@ -429,6 +429,8 @@
                     url: playlistUrl,
                     source: displayBaseName + (quality ? " [" + quality + "p]" : ""),
                     quality: quality || undefined,
+                    type: "hls",
+                    referer: referer,
                     headers: { "Referer": referer, "User-Agent": UA }
                 }));
             } catch (e) {
@@ -709,15 +711,33 @@
                                 // ignore this server, try others
                             }
                         } else {
-                            // Direct/other servers (e.g. "FE") are assumed to already be a
-                            // playable m3u8/mp4 URL, same as the CloudStream provider.
+                            // Direct/other servers (e.g. "FE") are HLS (.m3u8) streams. We must
+                            // set type "hls" explicitly - without it the player may misdetect
+                            // the stream (e.g. treat it as a short/static file and appear to
+                            // "finish" instantly without playing any frames).
+                            const streamHeaders = {
+                                "Referer": referer,
+                                "User-Agent": UA,
+                                "sec-ch-ua": "\"Chromium\";v=\"120\", \"Not?A_Brand\";v=\"24\"",
+                                "sec-ch-ua-mobile": "?1",
+                                "sec-ch-ua-platform": "\"Android\""
+                            };
+
+                            if (streamUrl.indexOf("vlogphim.net") >= 0) {
+                                streamHeaders["Origin"] = referer;
+                                try {
+                                    streamHeaders["authority"] = new URL(streamUrl).host;
+                                } catch (e) {
+                                    streamHeaders["authority"] = "pl.vlogphim.net";
+                                }
+                            }
+
                             streamResults.push(new StreamResult({
                                 url: streamUrl,
                                 source: serverName || "Anime47",
-                                headers: {
-                                    "Referer": referer,
-                                    "User-Agent": UA
-                                }
+                                type: "hls",
+                                referer: referer,
+                                headers: streamHeaders
                             }));
                         }
 
