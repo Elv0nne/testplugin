@@ -1,0 +1,20 @@
+[
+  {
+    "packageName": "dev.akash.stars.anime47",
+    "name": "Anime47",
+    "version": 1,
+    "baseUrl": "https://anime47.best",
+    "description": "Anime47 plugin for SkyStream. Ported from CloudStream Anime47Provider.",
+    "authors": [
+      "Ported for SkyStream"
+    ],
+    "languages": [
+      "vi"
+    ],
+    "categories": [
+      "Anime",
+      "Cartoon"
+    ],
+    "url": "https://raw.githubusercontent.com/Elv0nne/testplugin/main/dist/dev.akash.stars.anime47.sky"
+  }
+]
