@@ -1,0 +1,9 @@
+{
+  "name": "Stars",
+  "packageName": "dev.akash.stars",
+  "description": "SkyStream plugins repository",
+  "manifestVersion": 1,
+  "pluginLists": [
+    "https://raw.githubusercontent.com/akashdh11/skystream-plugins/main/dist/plugins.json"
+  ]
+}
